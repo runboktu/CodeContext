@@ -1,0 +1,12 @@
+[project]
+name = "agent-context-engine"
+version = "0.1.0"
+description = "Local context engine for token-efficient AI coding agents"
+requires-python = ">=3.11"
+
+[project.scripts]
+ace = "ace.__main__:main"
+
+[tool.setuptools]
+packages = ["ace"]
+

@@ -1,0 +1,42 @@
+{
+  "name": "agent-context-engine",
+  "displayName": "Agent Context Engine",
+  "description": "Run ACE indexing and context bundle commands from VS Code.",
+  "version": "0.2.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "activationEvents": [
+    "onCommand:ace.index",
+    "onCommand:ace.context",
+    "onCommand:ace.testSummary"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ace.index",
+        "title": "ACE: Index Workspace"
+      },
+      {
+        "command": "ace.context",
+        "title": "ACE: Build Context Bundle"
+      },
+      {
+        "command": "ace.testSummary",
+        "title": "ACE: Test Summary"
+      }
+    ],
+    "configuration": {
+      "title": "Agent Context Engine",
+      "properties": {
+        "ace.binaryPath": {
+          "type": "string",
+          "default": "ace",
+          "description": "Path to ACE binary."
+        }
+      }
+    }
+  }
+}
+
