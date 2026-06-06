@@ -1,6 +1,29 @@
-# Agent Context Engine
+# CodeContext
 
-Agent Context Engine (ACE) is a local-first Rust CLI for token-efficient AI coding agents. It indexes repositories, extracts symbols with tree-sitter where available, resolves local import graph hints, builds compact context bundles, runs structural search, summarizes noisy verification output, exposes MCP tools over stdio, and provides a lightweight IDE extension scaffold.
+CodeContext is a local-first Rust tool for AI coding agents working inside large codebases. Its job is to give an agent the smallest useful code context for a task, so the agent does not waste tokens repeatedly searching, reading broad files, or pasting noisy test logs into the conversation.
+
+Large repositories are expensive for agents because context discovery is often messy: broad text search, full-file reads, duplicated exploration, and long verification output. CodeContext reduces that cost by indexing the repository, extracting symbols, resolving local import graph hints, building compact context bundles, running structural search, summarizing test output, and exposing MCP tools over stdio.
+
+The binary is currently named `ace` for compatibility with the original Agent Context Engine prototype.
+
+## Why CodeContext
+
+Use CodeContext when an AI agent needs to:
+
+- Understand a large project without reading the whole repository.
+- Find relevant functions, classes, methods, tests, and references quickly.
+- Build a token-bounded evidence bundle before editing code.
+- Keep edits scoped to files that are actually related to the task.
+- Summarize build or test failures into compact, actionable context.
+- Integrate repository context retrieval through MCP.
+
+The intended workflow is:
+
+```text
+User task -> CodeContext index/search/context bundle -> AI agent edits -> CodeContext test summary -> agent fixes/finishes
+```
+
+In other words, CodeContext turns repository exploration into a local indexing and retrieval problem instead of a token-heavy conversation problem.
 
 ## Build
 
@@ -40,6 +63,14 @@ After install:
 ace --repo . index
 ace --repo . context "describe the coding task" --budget 12000
 ```
+
+For agent usage, the most important command is:
+
+```bash
+ace --repo /path/to/large/repo context "the coding task" --budget 12000
+```
+
+It returns a compact bundle with primary evidence, related tests, graph hints, suggested edit scope, and files to avoid unless needed.
 
 ## Commands
 
